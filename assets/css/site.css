@@ -2375,3 +2375,15 @@ footer #footer a {
     display: none;
   }
 }
+
+/* Frameworks group inside the Sites section (cards come from /family/registry.js). */
+.site-group-heading {
+  margin: 56px 0 24px;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.site-group-heading + .project-intro { margin-top: -12px; }
+.project-cards[data-family-empty],
+.project-cards[data-family-empty] ~ .site-group-heading:has(+ .project-intro + .project-cards[data-family-empty]) { display: none; }

@@ -17,6 +17,11 @@ Run `bun run check` to validate page assets, module imports, and the Firebase pu
 ```text
 index.html                         Portfolio page
 404.html                           Error page
+family/                            Family kit shared by every site (see family/README.md)
+  registry.js                      Sites and frameworks: the one list to edit
+  family.js                        Fills [data-family-render] templates from the registry
+  family.css                       House style for new sites
+  template.html                    Starter page for a new site
 assets/
   css/
     site.css                       Shared site styles
@@ -51,18 +56,19 @@ scripts/check-site.js              Local and CI validation (excluded from Hostin
 
 Existing images and documents retain their paths in `assets/`. Modules import their dependencies directly; the portfolio loads only `assets/js/main.js`. Both the GPU and fallback landscapes use the same wildlife simulation. Playback respects the site's pause control, reduced-motion preference, and page visibility.
 
-## Companion sites
+## Companion sites and frameworks
 
-The **Sites** section (`#sites` in `index.html`) links to four sister sites. Each is its own repository, published with GitHub Pages:
+The **Sites** section (`#sites`) lists the companion sites and, below them, the frameworks. Both lists are drawn from `family/registry.js`, the family kit that every site loads for its navigation bar and footer links. To add a site or framework, add one entry there and merge; see [`family/README.md`](family/README.md) for the steps, the starter page and the house style.
 
-| Site | Repository |
-| --- | --- |
-| [Swift Portfolio](https://tirdon.github.io/SwiftPortfolio/) | [tirdon/SwiftPortfolio](https://github.com/tirdon/SwiftPortfolio) |
-| [Physics Problems](https://tirdon.github.io/PhysicsProblems/) | [tirdon/PhysicsProblems](https://github.com/tirdon/PhysicsProblems) |
-| [Physics Simulations](https://tirdon.github.io/PhysicsSimulations/) | [tirdon/PhysicsSimulations](https://github.com/tirdon/PhysicsSimulations) |
-| [Physics Tutorials](https://tirdon.github.io/PhysicsTutorials/) | [tirdon/PhysicsTutorials](https://github.com/tirdon/PhysicsTutorials) |
+| Entry | Kind | Repository |
+| --- | --- | --- |
+| [Swift Portfolio](https://tirdon.github.io/SwiftPortfolio/) | site | [tirdon/SwiftPortfolio](https://github.com/tirdon/SwiftPortfolio) |
+| [Physics Problems](https://tirdon.github.io/PhysicsProblems/) | site | [tirdon/PhysicsProblems](https://github.com/tirdon/PhysicsProblems) |
+| [Physics Simulations](https://tirdon.github.io/PhysicsSimulations/) | site | [tirdon/PhysicsSimulations](https://github.com/tirdon/PhysicsSimulations) |
+| [Physics Tutorials](https://tirdon.github.io/PhysicsTutorials/) | site | [tirdon/PhysicsTutorials](https://github.com/tirdon/PhysicsTutorials) |
+| [Physica](https://tirdon.github.io/Physica/) | framework | [tirdon/Physica](https://github.com/tirdon/Physica) |
 
-The simulation headings under **Interests** open the matching page in Physics Simulations, and the footer links to the GitHub profile.
+`firebase.json` serves `family/` with CORS headers so the GitHub Pages sites can load it. The simulation headings under **Interests** open the matching page in Physics Simulations, and the footer links to the GitHub profile.
 
 ## Resume download
 
@@ -90,7 +96,7 @@ The link becomes active and its “Coming soon” label disappears automatically
 | Graphwar Parser | `graphwar-demo`, `graphwar-source` |
 | Interactive Physics UI | `physics-source` (the simulation link already works) |
 | IoT Irrigation Controller | `irrigation-details`, `irrigation-source` |
-| Storyboard ECS Framework | `storyboard-demo`, `storyboard-source` |
+| Storyboard ECS Framework | `storyboard-demo`, `storyboard-source` (both link to Physica) |
 | Character Deformer | `deformer-demo`, `deformer-source` |
 | Embedded Swift Interop | `interop-docs`, `interop-source` |
 

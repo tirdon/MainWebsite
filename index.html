@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-family-site="home">
 
 <head>
   <meta charset="utf-8" />
@@ -526,8 +526,8 @@
                 <span>ECS</span>
               </div>
               <div class="project-links">
-                <a class="text-link" data-link-placeholder="storyboard-demo">Live demo</a>
-                <a class="text-link" data-link-placeholder="storyboard-source">Source code</a>
+                <a class="text-link" data-link-placeholder="storyboard-demo" href="https://tirdon.github.io/Physica/">Live demo</a>
+                <a class="text-link" data-link-placeholder="storyboard-source" href="https://github.com/tirdon/Physica">Source code</a>
               </div>
             </div>
           </article>
@@ -595,116 +595,62 @@
         </div>
     </div>
 
-    <!-- ═══════════ COMPANION SITES ═══════════ -->
-    <!-- Each site is a separate GitHub repository published with GitHub Pages. -->
+    <!-- ═══════════ COMPANION SITES AND FRAMEWORKS ═══════════ -->
+    <!-- Cards come from /family/registry.js (see family/README.md): add a site or
+         framework there and it appears here and in every site's navigation. -->
     <div id="sites" class="reveal">
       <h2 class="section-heading">Companion Sites <span class="latin">(Situs Socii)</span></h2>
-      <p class="project-intro">Four sister sites, each built from its own repository on
+      <p class="project-intro">Sister sites, each built from its own repository on
         <a href="https://github.com/tirdon">GitHub</a>.</p>
-      <div class="project-cards site-cards">
-          <article class="project-card" aria-labelledby="siteSwift">
-            <div class="project-card-window" aria-hidden="true">
-              <div class="window-aperture">
-                <span class="window-glass"></span>
-                <span class="window-bar window-bar-transom"></span>
-                <span class="window-bar window-bar-mullion"></span>
+      <div class="project-cards site-cards" data-family-render data-family-kinds="site">
+          <template>
+            <article class="project-card" data-family-attr="aria-labelledby:anchor">
+              <div class="project-card-window" aria-hidden="true">
+                <div class="window-aperture">
+                  <span class="window-glass"></span>
+                  <span class="window-bar window-bar-transom"></span>
+                  <span class="window-bar window-bar-mullion"></span>
+                </div>
+                <span class="window-sill"></span>
               </div>
-              <span class="window-sill"></span>
-            </div>
-            <div class="project-card-body">
-              <p class="project-category">Swift across every layer</p>
-              <h3 id="siteSwift">Swift Portfolio</h3>
-              <p>
-                Embedded firmware, server-side Swift with Hummingbird, and Swift compiled to WebAssembly: the Swift side of my work.
-              </p>
-              <div class="project-card-tags">
-                <span>Swift 6.2</span>
-                <span>Hummingbird</span>
-                <span>SwiftWasm</span>
+              <div class="project-card-body">
+                <p class="project-category" data-family-text="eyebrow"></p>
+                <h3 data-family-attr="id:anchor" data-family-text="name"></h3>
+                <p data-family-text="summary"></p>
+                <div class="project-card-tags" data-family-tags><span></span></div>
+                <div class="project-links">
+                  <a class="document-button" data-family-href="url">Visit site</a>
+                  <a class="text-link" data-family-href="repo">Source on GitHub <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
-              <div class="project-links">
-                <a class="document-button" href="https://tirdon.github.io/SwiftPortfolio/">Visit site</a>
-                <a class="text-link" href="https://github.com/tirdon/SwiftPortfolio">Source on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+          </template>
+      </div>
+      <h3 class="site-group-heading" id="frameworks">Frameworks <span class="latin">(Instrumenta)</span></h3>
+      <p class="project-intro">Libraries I build the animations with, each with a site of live demos.</p>
+      <div class="project-cards site-cards" data-family-render data-family-kinds="framework">
+          <template>
+            <article class="project-card" data-family-attr="aria-labelledby:anchor">
+              <div class="project-card-window" aria-hidden="true">
+                <div class="window-aperture">
+                  <span class="window-glass"></span>
+                  <span class="window-bar window-bar-transom"></span>
+                  <span class="window-bar window-bar-mullion"></span>
+                </div>
+                <span class="window-sill"></span>
               </div>
-            </div>
-          </article>
-          <article class="project-card" aria-labelledby="siteProblems">
-            <div class="project-card-window" aria-hidden="true">
-              <div class="window-aperture">
-                <span class="window-glass"></span>
-                <span class="window-bar window-bar-transom"></span>
-                <span class="window-bar window-bar-mullion"></span>
+              <div class="project-card-body">
+                <p class="project-category" data-family-text="eyebrow"></p>
+                <h3 data-family-attr="id:anchor" data-family-text="name"></h3>
+                <p data-family-text="summary"></p>
+                <div class="project-card-tags" data-family-tags><span></span></div>
+                <div class="project-links">
+                  <a class="document-button" data-family-href="url">See the demos</a>
+                  <a class="text-link" data-family-href="repo">Source on GitHub <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
-              <span class="window-sill"></span>
-            </div>
-            <div class="project-card-body">
-              <p class="project-category">Worked problems, animated</p>
-              <h3 id="siteProblems">Physics Problems</h3>
-              <p>
-                Textbook problems solved step by step and animated in Swift compiled to WebAssembly, drawn with WebGPU, with a timeline you can scrub.
-              </p>
-              <div class="project-card-tags">
-                <span>Swift•WebAssembly</span>
-                <span>WebGPU</span>
-                <span>ECS</span>
-              </div>
-              <div class="project-links">
-                <a class="document-button" href="https://tirdon.github.io/PhysicsProblems/">Visit site</a>
-                <a class="text-link" href="https://github.com/tirdon/PhysicsProblems">Source on GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" aria-labelledby="siteSimulations">
-            <div class="project-card-window" aria-hidden="true">
-              <div class="window-aperture">
-                <span class="window-glass"></span>
-                <span class="window-bar window-bar-transom"></span>
-                <span class="window-bar window-bar-mullion"></span>
-              </div>
-              <span class="window-sill"></span>
-            </div>
-            <div class="project-card-body">
-              <p class="project-category">Simulation lab</p>
-              <h3 id="siteSimulations">Physics Simulations</h3>
-              <p>
-                Pendulums, orbits, waves, gases, and spins you can adjust while they run, each shown with its equations and the numerical method behind it.
-              </p>
-              <div class="project-card-tags">
-                <span>JavaScript•Canvas</span>
-                <span>RK4</span>
-                <span>Monte Carlo</span>
-              </div>
-              <div class="project-links">
-                <a class="document-button" href="https://tirdon.github.io/PhysicsSimulations/">Visit site</a>
-                <a class="text-link" href="https://github.com/tirdon/PhysicsSimulations">Source on GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" aria-labelledby="siteTutorials">
-            <div class="project-card-window" aria-hidden="true">
-              <div class="window-aperture">
-                <span class="window-glass"></span>
-                <span class="window-bar window-bar-transom"></span>
-                <span class="window-bar window-bar-mullion"></span>
-              </div>
-              <span class="window-sill"></span>
-            </div>
-            <div class="project-card-body">
-              <p class="project-category">Learn by computing</p>
-              <h3 id="siteTutorials">Physics Tutorials</h3>
-              <p>
-                Short tutorials on the methods behind the simulations, from Euler’s method to the Metropolis algorithm, with live figures beside the derivations.
-              </p>
-              <div class="project-card-tags">
-                <span>Numerical methods</span>
-                <span>Interactive figures</span>
-              </div>
-              <div class="project-links">
-                <a class="document-button" href="https://tirdon.github.io/PhysicsTutorials/">Visit site</a>
-                <a class="text-link" href="https://github.com/tirdon/PhysicsTutorials">Source on GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
+            </article>
+          </template>
       </div>
     </div>
 

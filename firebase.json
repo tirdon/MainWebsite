@@ -15,7 +15,27 @@
       "bun.lock",
       "CLAUDE.md",
       "assets/_logo.png",
-      "firebase-debug.log"
+      "firebase-debug.log",
+      "family/*.md"
+    ],
+    "headers": [
+      {
+        "source": "/family/**",
+        "headers": [
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Cross-Origin-Resource-Policy",
+            "value": "cross-origin"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "max-age=300"
+          }
+        ]
+      }
     ]
   }
 }

@@ -33,7 +33,8 @@ for (const name of ["index.html", "404.html"]) {
   const page = resolve(publicRoot, name);
   await checkFile(page);
   const html = await readFile(page, "utf8");
-  for (const [, reference] of html.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
+  // (?<![\w-]) skips data-*-href attributes, which hold field names, not links.
+  for (const [, reference] of html.matchAll(/(?<![\w-])(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
     const file = localFile(reference, page);
     if (file) await checkFile(file);
   }
