@@ -74,6 +74,9 @@ html {
   /* Large monitors: type and the rem-sized reading column grow together.
      Stays at the reader's default size up to a 1600px-wide viewport. */
   font-size: clamp(100%, 75% + 0.25vw, 150%);
+  /* Phones keep these sizes on rotation instead of inflating the text. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -2387,3 +2390,71 @@ footer #footer a {
 .site-group-heading + .project-intro { margin-top: -12px; }
 .project-cards[data-family-empty],
 .project-cards[data-family-empty] ~ .site-group-heading:has(+ .project-intro + .project-cards[data-family-empty]) { display: none; }
+
+/* Narrow phones: the name enters at 1.2× scale, a few pixels wider than the
+   screen, which let the page scroll sideways during the reveal. The column is
+   full width here, so clipping it only trims what is already off screen.
+   (clip, unlike hidden, keeps the pinned hero sticky.) */
+@media (max-width: 640px) {
+  .main-content { overflow-x: clip; }
+}
+
+/* ══════════════════════════════════════════════
+   Foldables
+   ══════════════════════════════════════════════ */
+
+/* Book posture (two screens side by side): text stays on the left screen and
+   every card grid puts one column on each; nothing sits on the hinge. */
+@media (horizontal-viewport-segments: 2) {
+  :root {
+    --fold-pad: 24px;
+    --fold-hinge: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+    --fold-col-1: calc(env(viewport-segment-width 0 0) - 2 * var(--fold-pad));
+    --fold-col-2: calc(env(viewport-segment-width 1 0) - 2 * var(--fold-pad));
+    --fold-gutter: calc(var(--fold-hinge) + 2 * var(--fold-pad));
+  }
+  .main-content { max-width: none; padding-inline: var(--fold-pad); }
+  .hero-sticky { max-width: var(--fold-col-1); margin: 0; }
+  .main-content > .reveal > *,
+  .footer-content > * { max-width: var(--fold-col-1); }
+  .main-content > .reveal > :is(.project-cards, .timeline-list, #interest),
+  #hobbies ul,
+  footer #footer {
+    max-width: none;
+    display: grid;
+    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    column-gap: var(--fold-gutter);
+  }
+  /* The skill deck keeps its own display (grid-lanes packs it where supported). */
+  .main-content > .reveal > .skill-deck {
+    max-width: none;
+    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    column-gap: var(--fold-gutter);
+  }
+  /* A card on one screen is too narrow for two highlights side by side. */
+  .timeline-list .emoji-list { grid-template-columns: minmax(0, 1fr); }
+  .project-more-cards,
+  #interest .simulation-grid {
+    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    column-gap: var(--fold-gutter);
+  }
+  .project-more > summary,
+  .simulation-more > summary { max-width: var(--fold-col-1); }
+  /* Each entry keeps room for its numeral, so the second column's numeral
+     sits beside its card rather than on the hinge. */
+  .timeline-list { padding-left: 0; row-gap: 16px; }
+  .timeline-list > li { margin-left: 2.5rem; }
+  .timeline-list > li + li { margin-top: 0; }
+  #interest { row-gap: 12px; justify-items: start; }
+  #interest > #example,
+  #interest > .simulation-more { grid-column: 1 / -1; justify-self: stretch; }
+}
+
+/* Tabletop posture (two screens stacked, the lower one flat): the pinned
+   statement is centred on the upper screen instead of across the hinge. */
+@media (vertical-viewport-segments: 2) {
+  .hero-scroll--pinned .hero-sticky {
+    min-height: calc(env(viewport-segment-height 0 0) - var(--hero-pin-top, 96px) - 16px);
+  }
+}
+

@@ -31,6 +31,15 @@
   }
 }
 
+/* Foldable, book posture: the message on the left screen, clear of the hinge
+   (the page centres it across the whole width otherwise). */
+@media (horizontal-viewport-segments: 2) {
+  #notfound {
+    align-self: flex-start;
+    max-width: var(--fold-col-1);
+  }
+}
+
 /* The error page is static; its content does not need scroll revelation. */
 .reveal {
   opacity: 1;
