@@ -94,6 +94,9 @@
           <a href="#project">Projects <span class="latin">(Propositum)</span></a>
         </li>
         <li>
+          <a href="#sites">Sites <span class="latin">(Situs)</span></a>
+        </li>
+        <li>
           <a href="#hobbies">Hobbies <span class="latin">(Oblectamentum)</span></a>
         </li>
         <li>
@@ -409,7 +412,8 @@
     <!-- ═══════════ PROJECTS ═══════════ -->
     <div id="project" class="reveal">
       <h2 class="section-heading">Projects <span class="latin">(Propositum)</span></h2>
-      <p class="project-intro">Selected work in graphics, simulation, and embedded systems.</p>
+      <p class="project-intro">Selected work in graphics, simulation, and embedded systems.
+        Longer pieces live on my <a href="#sites">companion sites</a>.</p>
       <div class="project-toolbar" id="projectToolbar" hidden>
         <div class="project-filters" role="group" aria-label="Filter projects">
           <button class="project-filter" type="button" data-project-filter="all" aria-pressed="true" aria-controls="projectTrack">All projects <span>6</span></button>
@@ -468,6 +472,7 @@
               </div>
               <div class="project-links">
                 <a class="text-link" href="#interests">Explore simulations <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://tirdon.github.io/PhysicsSimulations/">Simulation lab <span aria-hidden="true">↗</span></a>
                 <a class="text-link" data-link-placeholder="physics-source">Source code</a>
               </div>
             </div>
@@ -590,10 +595,125 @@
         </div>
     </div>
 
+    <!-- ═══════════ COMPANION SITES ═══════════ -->
+    <!-- Each site is a separate GitHub repository published with GitHub Pages. -->
+    <div id="sites" class="reveal">
+      <h2 class="section-heading">Companion Sites <span class="latin">(Situs Socii)</span></h2>
+      <p class="project-intro">Four sister sites, each built from its own repository on
+        <a href="https://github.com/tirdon">GitHub</a>.</p>
+      <div class="project-cards site-cards">
+          <article class="project-card" aria-labelledby="siteSwift">
+            <div class="project-card-window" aria-hidden="true">
+              <div class="window-aperture">
+                <span class="window-glass"></span>
+                <span class="window-bar window-bar-transom"></span>
+                <span class="window-bar window-bar-mullion"></span>
+              </div>
+              <span class="window-sill"></span>
+            </div>
+            <div class="project-card-body">
+              <p class="project-category">Swift across every layer</p>
+              <h3 id="siteSwift">Swift Portfolio</h3>
+              <p>
+                Embedded firmware, server-side Swift with Hummingbird, and Swift compiled to WebAssembly: the Swift side of my work.
+              </p>
+              <div class="project-card-tags">
+                <span>Swift 6.2</span>
+                <span>Hummingbird</span>
+                <span>SwiftWasm</span>
+              </div>
+              <div class="project-links">
+                <a class="document-button" href="https://tirdon.github.io/SwiftPortfolio/">Visit site</a>
+                <a class="text-link" href="https://github.com/tirdon/SwiftPortfolio">Source on GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" aria-labelledby="siteProblems">
+            <div class="project-card-window" aria-hidden="true">
+              <div class="window-aperture">
+                <span class="window-glass"></span>
+                <span class="window-bar window-bar-transom"></span>
+                <span class="window-bar window-bar-mullion"></span>
+              </div>
+              <span class="window-sill"></span>
+            </div>
+            <div class="project-card-body">
+              <p class="project-category">Worked problems, animated</p>
+              <h3 id="siteProblems">Physics Problems</h3>
+              <p>
+                Textbook problems solved step by step and animated in Swift compiled to WebAssembly, drawn with WebGPU, with a timeline you can scrub.
+              </p>
+              <div class="project-card-tags">
+                <span>Swift•WebAssembly</span>
+                <span>WebGPU</span>
+                <span>ECS</span>
+              </div>
+              <div class="project-links">
+                <a class="document-button" href="https://tirdon.github.io/PhysicsProblems/">Visit site</a>
+                <a class="text-link" href="https://github.com/tirdon/PhysicsProblems">Source on GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" aria-labelledby="siteSimulations">
+            <div class="project-card-window" aria-hidden="true">
+              <div class="window-aperture">
+                <span class="window-glass"></span>
+                <span class="window-bar window-bar-transom"></span>
+                <span class="window-bar window-bar-mullion"></span>
+              </div>
+              <span class="window-sill"></span>
+            </div>
+            <div class="project-card-body">
+              <p class="project-category">Simulation lab</p>
+              <h3 id="siteSimulations">Physics Simulations</h3>
+              <p>
+                Pendulums, orbits, waves, gases, and spins you can adjust while they run, each shown with its equations and the numerical method behind it.
+              </p>
+              <div class="project-card-tags">
+                <span>JavaScript•Canvas</span>
+                <span>RK4</span>
+                <span>Monte Carlo</span>
+              </div>
+              <div class="project-links">
+                <a class="document-button" href="https://tirdon.github.io/PhysicsSimulations/">Visit site</a>
+                <a class="text-link" href="https://github.com/tirdon/PhysicsSimulations">Source on GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" aria-labelledby="siteTutorials">
+            <div class="project-card-window" aria-hidden="true">
+              <div class="window-aperture">
+                <span class="window-glass"></span>
+                <span class="window-bar window-bar-transom"></span>
+                <span class="window-bar window-bar-mullion"></span>
+              </div>
+              <span class="window-sill"></span>
+            </div>
+            <div class="project-card-body">
+              <p class="project-category">Learn by computing</p>
+              <h3 id="siteTutorials">Physics Tutorials</h3>
+              <p>
+                Short tutorials on the methods behind the simulations, from Euler’s method to the Metropolis algorithm, with live figures beside the derivations.
+              </p>
+              <div class="project-card-tags">
+                <span>Numerical methods</span>
+                <span>Interactive figures</span>
+              </div>
+              <div class="project-links">
+                <a class="document-button" href="https://tirdon.github.io/PhysicsTutorials/">Visit site</a>
+                <a class="text-link" href="https://github.com/tirdon/PhysicsTutorials">Source on GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+      </div>
+    </div>
+
     <!-- ═══════════ INTERESTS ═══════════ -->
     <div id="interests" class="reveal">
       <h2 class="section-heading">Interests <span class="latin">(Interessatus sum)</span></h2>
-      <p class="simulation-intro">Try three featured demos, or explore the full collection below.</p>
+      <p class="simulation-intro">Try three featured demos, or explore the full collection below.
+        Versions with adjustable parameters live in the <a href="https://tirdon.github.io/PhysicsSimulations/">simulation lab</a>,
+        and the methods behind them in the <a href="https://tirdon.github.io/PhysicsTutorials/">tutorials</a>.</p>
       <button class="simulation-toggle" id="simulationToggle" type="button" hidden>Pause simulations</button>
       <div id="interest">
         <span>
@@ -633,7 +753,7 @@
 
           <!-- 1: 2D Wave Dynamics -->
           <span class="physics-canvas-wrapper">
-            <h3>2D Wave Dynamics</h3>
+            <h3><a href="https://tirdon.github.io/PhysicsSimulations/waves.html" title="Open in the simulation lab">2D Wave Dynamics</a></h3>
             <p class="physics-equation">$$\frac{\partial^2 u}{\partial t^2} = c^2 \nabla^2 u - \gamma \frac{\partial u}{\partial t}$$</p>
             <canvas id="waveSim" class="physics-canvas" aria-label="2D Wave Dynamics simulation"></canvas>
           </span>
@@ -653,7 +773,7 @@
 
           <!-- 3: Ising Model -->
           <span class="physics-canvas-wrapper">
-            <h3>Ising Model</h3>
+            <h3><a href="https://tirdon.github.io/PhysicsSimulations/ising.html" title="Open in the simulation lab">Ising Model</a></h3>
             <p class="physics-equation dense">$$ \begin{aligned} H &= -J \sum_{\langle ij \rangle} \sigma_i \sigma_j \\ A(\mu, \nu) &= \begin{cases} e^{-\beta(H_\mu - H_\nu)} & \text{if } H_\mu - H_\nu > 0, \\ 1 & \text{otherwise} \end{cases} \end{aligned} $$</p>
             <canvas id="isingSim" class="physics-canvas" aria-label="Ising Model simulation"></canvas>
           </span>
@@ -667,7 +787,7 @@
 
           <!-- 5: Elastic Double Pendulum -->
           <span class="physics-canvas-wrapper">
-            <h3>Elastic Double Pendulum</h3>
+            <h3><a href="https://tirdon.github.io/PhysicsSimulations/double-pendulum.html" title="Open in the simulation lab">Elastic Double Pendulum</a></h3>
             <p class="physics-equation">$$L = T - V$$</p>
             <canvas id="springPendSim" class="physics-canvas" aria-label="Elastic Double Pendulum simulation"></canvas>
           </span>
@@ -681,14 +801,14 @@
 
           <!-- 4: Lorenz Attractor -->
           <span class="physics-canvas-wrapper">
-            <h3>Lorenz Attractor</h3>
+            <h3><a href="https://tirdon.github.io/PhysicsSimulations/lorenz.html" title="Open in the simulation lab">Lorenz Attractor</a></h3>
             <p class="physics-equation">$$\begin{aligned} \frac{\mathrm dx}{\mathrm dt} &= \sigma(y-x) \\ \frac{\mathrm dy}{\mathrm dt} &= x(\rho-z)-y \\ \frac{\mathrm dz}{\mathrm dt} &= xy-\beta z \end{aligned}$$</p>
             <canvas id="lorenzSim" class="physics-canvas" aria-label="Lorenz Attractor simulation"></canvas>
           </span>
 
           <!-- 8: Brownian Motion of Particles -->
           <span class="physics-canvas-wrapper">
-            <h3>Brownian Motion of Particles</h3>
+            <h3><a href="https://tirdon.github.io/PhysicsSimulations/gas.html" title="Open in the simulation lab">Brownian Motion of Particles</a></h3>
             <p class="physics-equation">$$\mathrm{d}\vec{r}=\sqrt{2D}\,\mathrm{d}\vec{W}$$</p>
             <canvas id="brownianSim" class="physics-canvas" aria-label="Brownian motion simulation. Click to reset the particles."></canvas>
           </span>
@@ -751,6 +871,12 @@
           <a href="https://www.linkedin.com/in/thiradon-mueangmo-45537b403/">
             <strong>LinkedIn <b aria-hidden="true">↗</b></strong>
             <small>Thiradon Mueangmo</small>
+          </a>
+        </span>
+        <span>
+          <a href="https://github.com/tirdon">
+            <strong>GitHub <b aria-hidden="true">↗</b></strong>
+            <small>github.com/tirdon</small>
           </a>
         </span>
         <span>

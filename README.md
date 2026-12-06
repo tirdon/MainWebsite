@@ -51,6 +51,19 @@ scripts/check-site.js              Local and CI validation (excluded from Hostin
 
 Existing images and documents retain their paths in `assets/`. Modules import their dependencies directly; the portfolio loads only `assets/js/main.js`. Both the GPU and fallback landscapes use the same wildlife simulation. Playback respects the site's pause control, reduced-motion preference, and page visibility.
 
+## Companion sites
+
+The **Sites** section (`#sites` in `index.html`) links to four sister sites. Each is its own repository, published with GitHub Pages:
+
+| Site | Repository |
+| --- | --- |
+| [Swift Portfolio](https://tirdon.github.io/SwiftPortfolio/) | [tirdon/SwiftPortfolio](https://github.com/tirdon/SwiftPortfolio) |
+| [Physics Problems](https://tirdon.github.io/PhysicsProblems/) | [tirdon/PhysicsProblems](https://github.com/tirdon/PhysicsProblems) |
+| [Physics Simulations](https://tirdon.github.io/PhysicsSimulations/) | [tirdon/PhysicsSimulations](https://github.com/tirdon/PhysicsSimulations) |
+| [Physics Tutorials](https://tirdon.github.io/PhysicsTutorials/) | [tirdon/PhysicsTutorials](https://github.com/tirdon/PhysicsTutorials) |
+
+The simulation headings under **Interests** open the matching page in Physics Simulations, and the footer links to the GitHub profile.
+
 ## Resume download
 
 “Download Resume” builds an A4 PDF in the visitor's browser; there is no PDF file to maintain.
