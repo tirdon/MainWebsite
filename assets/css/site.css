@@ -1276,19 +1276,15 @@ footer #footer > span {
   padding: 0;
   margin: 16px 0 0 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /* Two columns while each can be 240px wide, else one: the list follows its
+     card (a phone, or one screen of a foldable), not the window. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(240px, (100% - 14px) / 2)), 1fr));
   gap: 14px;
 }
 
 @supports (display: grid-lanes) {
   .emoji-list {
     display: grid-lanes;
-  }
-}
-
-@media (max-width: 640px) {
-  .emoji-list {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -2412,6 +2408,7 @@ footer #footer a {
     --fold-col-1: calc(env(viewport-segment-width 0 0) - 2 * var(--fold-pad));
     --fold-col-2: calc(env(viewport-segment-width 1 0) - 2 * var(--fold-pad));
     --fold-gutter: calc(var(--fold-hinge) + 2 * var(--fold-pad));
+    --fold-cols: var(--fold-col-1) var(--fold-col-2);
   }
   .main-content { max-width: none; padding-inline: var(--fold-pad); }
   .hero-sticky { max-width: var(--fold-col-1); margin: 0; }
@@ -2422,20 +2419,16 @@ footer #footer a {
   footer #footer {
     max-width: none;
     display: grid;
-    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    grid-template-columns: var(--fold-cols);
     column-gap: var(--fold-gutter);
   }
-  /* The skill deck keeps its own display (grid-lanes packs it where supported). */
-  .main-content > .reveal > .skill-deck {
-    max-width: none;
-    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
-    column-gap: var(--fold-gutter);
-  }
-  /* A card on one screen is too narrow for two highlights side by side. */
-  .timeline-list .emoji-list { grid-template-columns: minmax(0, 1fr); }
+  /* These grids keep their own display (the skill deck packs with grid-lanes
+     where supported); only their columns follow the screens. */
+  .main-content > .reveal > .skill-deck,
   .project-more-cards,
   #interest .simulation-grid {
-    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    max-width: none;
+    grid-template-columns: var(--fold-cols);
     column-gap: var(--fold-gutter);
   }
   .project-more > summary,
@@ -2453,8 +2446,6 @@ footer #footer a {
 /* Tabletop posture (two screens stacked, the lower one flat): the pinned
    statement is centred on the upper screen instead of across the hinge. */
 @media (vertical-viewport-segments: 2) {
-  .hero-scroll--pinned .hero-sticky {
-    min-height: calc(env(viewport-segment-height 0 0) - var(--hero-pin-top, 96px) - 16px);
-  }
+  .hero-scroll--pinned .hero-sticky { --hero-viewport-height: env(viewport-segment-height 0 0); }
 }
 

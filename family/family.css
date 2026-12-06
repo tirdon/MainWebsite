@@ -56,6 +56,9 @@
 html {
   font-size: clamp(100%, 75% + 0.25vw, 125%);
   scroll-padding-top: 80px;
+  /* Keep the text size set here when a phone turns sideways. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -433,11 +436,9 @@ pre.code .comment { color: var(--text-muted); }
 /* ══════════════════════════════════════════════════════════════
    Every screen: flip-phone covers and small phones, phones on
    their side, foldables half-folded like a book or like a laptop,
-   and desktop windows of any size.
+   and desktop windows of any size. (The kit's own parts; a site's
+   components follow in its own stylesheet.)
    ══════════════════════════════════════════════════════════════ */
-
-/* Keep the text size set here when a phone turns sideways. */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 /* Tiny screens (flip-phone covers, feature phones): the bar keeps to one row.
    The name is hidden visually but stays the home link's accessible name. */
@@ -452,22 +453,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 
 /* Short screens (phones on their side, flip covers, squat windows): the bar
-   scrolls away with the page and panels stop sticking. */
+   scrolls away with the page. */
 @media (max-height: 500px) {
   .family-bar { position: relative; }
-  .panel { position: static; }
-}
-
-/* Short and wide: canvases shrink to fit the height, so a whole scene is in view. */
-@media (max-height: 600px) and (min-aspect-ratio: 1/1) {
-  .stage .main { width: min(100%, (100dvh - 32px) * 1.6); margin-inline: auto; }
-  .stage .square, .figure .square { width: min(100%, 100dvh - 32px); margin-inline: auto; }
-  .stage .pair, .figure .pair { width: min(100%, (100dvh - 32px) * 2 + 12px); margin-inline: auto; }
-  .figure .wide { width: min(100%, (100dvh - 32px) * 16 / 9); margin-inline: auto; }
 }
 
 /* ── Foldable, half-folded like a book (two screens side by side) ──
-   Each block keeps to one screen; blocks with two parts put one on each. */
+   Each block keeps to one screen; blocks with two parts put one on each,
+   with --fold-cols as their columns. */
 @media (horizontal-viewport-segments: 2) {
   :root {
     --fold-pad: 24px;
@@ -475,61 +468,31 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     --fold-col-1: calc(env(viewport-segment-width 0 0) - 2 * var(--fold-pad));
     --fold-col-2: calc(env(viewport-segment-width 1 0) - 2 * var(--fold-pad));
     --fold-gutter: calc(var(--fold-hinge) + 2 * var(--fold-pad));
+    --fold-cols: var(--fold-col-1) var(--fold-col-2);
   }
   .family-bar {
     display: grid;
-    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
+    grid-template-columns: var(--fold-cols);
     column-gap: var(--fold-gutter);
     padding-inline: var(--fold-pad);
   }
   .family-home { grid-area: 1 / 1; }
   .theme-toggle { grid-area: 1 / 1; justify-self: end; margin: 0; }
-  .family-nav { grid-area: 1 / 2; flex: none; margin: 0; order: 0; }
+  .family-nav { grid-area: 1 / 2; margin: 0; }
 
-  .page, .page.demo { width: auto; margin: 0; padding-inline: var(--fold-pad); }
-  .page > *, .section > *, .article > *, .prose > * { max-width: var(--fold-col-1); }
-  .page > .article { width: auto; max-width: none; margin: 0; }
-  .article > .prose { max-width: none; }
+  .page { width: auto; margin: 0; padding-inline: var(--fold-pad); }
+  .page > *, .section > *, .prose > * { max-width: var(--fold-col-1); }
   .prose .katex-display { max-width: var(--fold-col-1); }   /* KaTeX wraps it in a plain span */
-  .gallery, .features, .notes, .sim-layout, .code-pair, .demo-layout {
-    max-width: none;
-    grid-template-columns: var(--fold-col-1) var(--fold-col-2);
-    column-gap: var(--fold-gutter);
-  }
-  /* Tutorial figures sit on the right-hand screen, beside the text that introduces them. */
-  .prose > .figure { float: right; clear: right; width: var(--fold-col-2); max-width: none; margin: 0.4em 0 1.6em; }
+  .gallery, .features { max-width: none; grid-template-columns: var(--fold-cols); column-gap: var(--fold-gutter); }
   .site-footer { padding-inline: var(--fold-pad); }
-  .site-footer .inner { display: grid; grid-template-columns: var(--fold-col-1) var(--fold-col-2); column-gap: var(--fold-gutter); width: auto; }
+  .site-footer .inner { display: grid; grid-template-columns: var(--fold-cols); column-gap: var(--fold-gutter); width: auto; }
 }
 
 /* ── Foldable, half-folded like a laptop (one screen above the other) ──
-   A page with a stage keeps its main canvas on the upper screen; the rest of
-   the page, the bar included, scrolls on the lower one. */
+   The heights a site needs to keep something on the upper screen. */
 @media (vertical-viewport-segments: 2) {
   :root {
     --fold-top: env(viewport-segment-height 0 0);
     --fold-lower: env(viewport-segment-top 0 1);
   }
-  body:has(.sim-layout), body:has(.demo-stage) { padding-top: var(--fold-lower); }
-  body:has(.sim-layout)::before, body:has(.demo-stage)::before {
-    content: "";
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 45;
-    height: var(--fold-lower);
-    background: var(--bg-primary);
-  }
-  body:has(.sim-layout) .family-bar, body:has(.demo-stage) .family-bar { top: var(--fold-lower); }
-  .stage > :first-child {
-    position: fixed;
-    z-index: 46;
-    top: 12px;
-    left: 50%;
-    translate: -50% 0;
-    width: auto;
-    max-width: calc(100vw - 24px);
-    height: calc(var(--fold-top) - 24px);
-    margin: 0;
-  }
-  .stage > .pair:first-child { width: calc((var(--fold-top) - 24px) * 2 + 12px); height: auto; }
 }
