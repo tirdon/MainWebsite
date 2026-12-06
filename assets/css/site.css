@@ -127,7 +127,10 @@ h3 {
 a {
   color: var(--accent-1);
   text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* transform: the skip link slides in. */
+  transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 a:hover {
@@ -426,7 +429,7 @@ a:hover {
   border: none;
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   flex-shrink: 0;
   margin: 0;
   height: 44px;
@@ -804,7 +807,7 @@ footer #footer > span {
   background: var(--bg-card);
   border-radius: 16px;
   border: 1px solid var(--border-color);
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
   box-shadow: var(--shadow-sm);
 }
 
@@ -1105,7 +1108,7 @@ footer #footer > span {
   padding: 24px;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1245,7 +1248,8 @@ footer #footer > span {
   border-radius: 12px;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
-  transition: all 0.3s ease;
+  /* transform: the pointer tilt (a gesture card; this rule outranks .gesture-card). */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   position: relative;
 }
 
@@ -1534,7 +1538,8 @@ button.text-link.cv-download--failed {
   border-radius: 50px;
   font-size: 0.95rem;
   font-weight: 600;
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+    background-color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
   cursor: default;
 }
 
@@ -1839,7 +1844,8 @@ button.text-link.cv-download--failed {
   border-radius: 16px;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  /* transform: the pointer tilt (a gesture card; this rule outranks .gesture-card). */
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
   position: relative;
 }
 
@@ -1893,7 +1899,8 @@ footer #footer > span {
   border-radius: 12px;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  /* transform: the pointer tilt (a gesture card; this rule outranks .gesture-card). */
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
   display: flex;
 }
 
@@ -2170,6 +2177,48 @@ footer #footer > span:hover svg {
   height: auto;
   min-height: calc(var(--hero-viewport-height, 100svh) - var(--hero-pin-top, 96px) - 16px);
   padding: 24px 0 32px;
+}
+
+/* The scroll cue: only on the pinned stage, which opens empty. A line draws
+   downward under the word and fades, and the whole cue fades out over the first
+   few percent of the scroll (--hero-cue-opacity, set by the hero script). */
+.hero-cue {
+  display: none;
+}
+
+.hero-scroll--pinned .hero-cue {
+  position: absolute;
+  left: 0;
+  /* Clear of the screen's edge before the stage pins, when it reaches a
+     little below the window. */
+  bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font: 600 0.6875rem/1 "Inter", system-ui, sans-serif;
+  letter-spacing: 0.2em;
+  /* Balances the spacing after the last letter, so the word centres over the line. */
+  text-indent: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: var(--hero-cue-opacity, 1);
+  pointer-events: none;
+}
+
+.hero-scroll--pinned .hero-cue::after {
+  content: "";
+  width: 1px;
+  height: 28px;
+  background: currentColor;
+  transform-origin: top;
+  animation: heroCue 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes heroCue {
+  0% { transform: scaleY(0); opacity: 1; }
+  55% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
 }
 
 /* Short screens (landscape phones, flip covers, squat windows): pin closer to the header. */

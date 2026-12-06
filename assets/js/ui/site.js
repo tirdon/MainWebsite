@@ -139,6 +139,14 @@ import { stableInnerHeight, simulationMotion } from "../core/runtime.js";
   });
   paragraph.replaceChildren(accessibleText, visualText);
 
+  // The pinned stage opens empty, so a small cue says to scroll; it fades out
+  // as the name arrives. Decorative: the text it hints at is all in the page.
+  const cue = document.createElement("span");
+  cue.className = "hero-cue";
+  cue.setAttribute("aria-hidden", "true");
+  cue.textContent = "Scroll";
+  content.append(cue);
+
   const clamp01 = (value) => Math.max(0, Math.min(1, value));
   const easeOutCubic = (value) => 1 - Math.pow(1 - value, 3);
   const easeOutQuart = (value) => 1 - Math.pow(1 - value, 4);
@@ -153,6 +161,8 @@ import { stableInnerHeight, simulationMotion } from "../core/runtime.js";
     if (!visible && animated) return;
     const progress = animated
       ? clamp01(-section.getBoundingClientRect().top / scrollDistance) : 1;
+
+    section.style.setProperty("--hero-cue-opacity", 1 - clamp01(progress / 0.08));
 
     // Preserve the original reveal windows; elapsed time never advances them.
     const nameProgress = easeOutCubic(clamp01(progress / 0.3));
