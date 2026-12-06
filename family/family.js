@@ -130,14 +130,21 @@ function watchOverflow(container) {
     if (ends.length) container.dataset.familyFade = ends.join(" ");
     else delete container.dataset.familyFade;
   };
-  if (!watched.has(container)) {
-    watched.add(container);
+  let observer = observers.get(container);
+  if (!observers.has(container)) {
     container.addEventListener("scroll", update, { passive: true });
-    if ("ResizeObserver" in window) new ResizeObserver(update).observe(container);
+    observer = "ResizeObserver" in window ? new ResizeObserver(update) : null;
+    observers.set(container, observer);
+  }
+  // The links as well as the row: a web font that arrives late changes their
+  // widths, and so whether the row overflows, without resizing the row itself.
+  if (observer) {
+    observer.disconnect();
+    for (const element of [container, ...container.children]) observer.observe(element);
   }
   update();
 }
-const watched = new WeakSet();
+const observers = new WeakMap();
 
 /** Fill one container from the registry. */
 export function render(container, current = currentSite()) {
